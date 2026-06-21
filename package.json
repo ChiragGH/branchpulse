@@ -1,0 +1,48 @@
+{
+  "name": "branchpulse",
+  "version": "0.1.0",
+  "description": "git branch -v tells you when. BranchPulse tells you why, what's left, and whether it's safe to delete.",
+  "type": "module",
+  "bin": {
+    "branchpulse": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest",
+    "lint": "biome check src tests",
+    "format": "biome format --write src tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "git",
+    "cli",
+    "branch",
+    "productivity",
+    "dx"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_GITHUB_USERNAME/branchpulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/branchpulse/issues"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/branchpulse#readme",
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.0",
+    "@types/node": "^26.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
