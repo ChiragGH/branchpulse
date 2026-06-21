@@ -36,12 +36,12 @@ describe('storage module', () => {
   it('writes and reads local state', () => {
     const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     state.config.staleDays = 30;
-    state.branches['feat'] = { status: 'todo' };
+    state.branches.feat = { status: 'todo' };
 
     writeState(state, tmpRepo);
 
     const read = readState(tmpRepo);
     expect(read.config.staleDays).toBe(30);
-    expect(read.branches['feat'].status).toBe('todo');
+    expect(read.branches.feat.status).toBe('todo');
   });
 });

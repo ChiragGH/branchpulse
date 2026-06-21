@@ -6,6 +6,8 @@ export default defineConfig({
   clean: true,
   minify: true,
   target: 'node18',
+  platform: 'node',
+  shims: true,
   banner: {
     js: '#!/usr/bin/env node',
   },

@@ -111,7 +111,7 @@ export function isFullyMerged(branch: string, defaultBranch: string, cwd?: strin
     return true;
   } catch (error: any) {
     // Git exit code 1 means not an ancestor
-    if (error.message && error.message.includes('not a valid commit name')) {
+    if (error.message?.includes('not a valid commit name')) {
       return false;
     }
     return false;
