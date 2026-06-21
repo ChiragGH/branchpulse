@@ -54,6 +54,7 @@ describe('cli integration', () => {
     const match = listOutput.match(/([a-f0-9]{4})\s+\[ \]/);
     expect(match).not.toBeNull();
     const id = match?.[1];
+    if (!id) throw new Error('Could not find todo id');
 
     runCli(['todo', 'done', id]);
     listOutput = runCli(['todo', 'list']);
@@ -62,5 +63,17 @@ describe('cli integration', () => {
     runCli(['todo', 'rm', id]);
     listOutput = runCli(['todo', 'list']);
     expect(listOutput).toContain('No TODOs');
+  });
+
+  it('handles stale command gracefully', () => {
+    const output = runCli(['stale']);
+    expect(output).toContain('No stale branches found');
+  });
+
+  it('generates pr description', () => {
+    runCli(['todo', 'add', 'My new task']);
+    const output = runCli(['pr']);
+    expect(output).toContain('--- PR Description Draft ---');
+    expect(output).toContain('My new task');
   });
 });

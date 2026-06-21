@@ -84,4 +84,62 @@ todoCmd
     todoCommand('list');
   });
 
+program
+  .command('stale')
+  .description('List branches with no commits in N days')
+  .option('--days <days>', 'Number of days to consider stale')
+  .action(async (options, command) => {
+    const globalOpts = command.parent.opts();
+    const { staleCommand } = await import('./commands/stale.js');
+    staleCommand({ ...options, json: globalOpts.json });
+  });
+
+program
+  .command('clean')
+  .description('Interactive cleanup of merged branches and orphaned data')
+  .option('--dry-run', 'Show what would be deleted without actually deleting')
+  .option(
+    '--include-unmerged',
+    'Include branches that are not fully merged into the default branch',
+  )
+  .action(async (options) => {
+    const { cleanCommand } = await import('./commands/clean.js');
+    await cleanCommand(options);
+  });
+
+program
+  .command('init')
+  .description('Setup .git/branchpulse and install post-checkout hook')
+  .option('--team', 'Create .branchpulse.json at repo root for team mode')
+  .action(async (options) => {
+    const { initCommand } = await import('./commands/init.js');
+    initCommand(options);
+  });
+
+program
+  .command('hook-banner', { hidden: true })
+  .description('Print banner (used internally by post-checkout hook)')
+  .action(async () => {
+    const { hookBannerCommand } = await import('./commands/banner.js');
+    hookBannerCommand();
+  });
+
+program
+  .command('pr')
+  .description('Generate Markdown PR description from note, todos, and commits')
+  .option('--copy', 'Copy the draft to clipboard')
+  .option('--gh', 'Open gh pr create with the draft')
+  .action(async (options) => {
+    const { prCommand } = await import('./commands/pr.js');
+    prCommand(options);
+  });
+
+program
+  .command('config [key] [value]')
+  .description('View or set configuration (e.g. staleDays, defaultBranch)')
+  .action(async (key, value) => {
+    const { configCommand } = await import('./commands/config.js');
+    configCommand(key, value);
+  });
+
 program.parse(process.argv);
